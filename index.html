@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#c7a256">
-    <meta name="description" content="ArabPure Management — منصة الإدارة">
-    <title>ArabPure Management</title>
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="منصة الإدارة الخاصة بعرب بيور">
+    <title>إدارة عرب بيور</title>
     <link rel="stylesheet" href="./styles.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
@@ -13,66 +13,35 @@
   </head>
   <body>
     <main id="login-view" class="login-layout">
-      <section class="login-brand-panel" aria-label="ArabPure">
-        <div class="brand-panel-glow brand-panel-glow-top"></div>
-        <div class="brand-panel-glow brand-panel-glow-bottom"></div>
-
-        <a class="brand brand-on-gold" href="#" aria-label="ArabPure Management">
-          <span class="brand-mark" aria-hidden="true">
-            <span>AP</span>
-          </span>
-          <span class="brand-copy">
-            <strong>ArabPure</strong>
-            <span>Management</span>
-          </span>
-        </a>
-
-        <div class="brand-message">
-          <span class="eyebrow" data-i18n="brandEyebrow">إدارة بهوية واضحة</span>
-          <h1 data-i18n="brandTitle">مساحة واحدة،<br>لإدارة أكثر سلاسة.</h1>
-          <p data-i18n="brandDescription">واجهة ArabPure Management — أساس هادئ ومنظم، جاهز للأقسام التي ستحددها لاحقًا.</p>
-        </div>
-
-        <div class="brand-panel-footer">
-          <span class="footer-line"></span>
-          <span data-i18n="secureWorkspace">مساحة عمل خاصة ومحمية</span>
-        </div>
-      </section>
-
-      <section class="login-main">
-        <header class="page-topbar">
-          <span class="topbar-label" data-i18n="welcomeBack">أهلًا بك</span>
-          <button class="language-switch" type="button" data-language-switch aria-label="Switch language">
-            <span class="language-globe" aria-hidden="true">◎</span>
-            <span data-i18n="languageSwitch">English</span>
-          </button>
-        </header>
-
+      <section class="login-main" aria-label="تسجيل الدخول">
         <div class="login-card">
-          <div class="login-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.8-7 9.3-4.1-1.5-7-4.8-7-9.3V6l7-2.5Z" stroke="currentColor" stroke-width="1.5"/>
-              <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <p class="eyebrow login-eyebrow" data-i18n="loginEyebrow">بوابة الإدارة</p>
-          <h2 data-i18n="loginTitle">تسجيل الدخول</h2>
-          <p class="login-description" data-i18n="loginDescription">أدخل رمز الدخول للوصول إلى مساحة ArabPure Management.</p>
+          <a class="brand login-brand" href="#" aria-label="عرب بيور">
+            <span class="brand-mark" aria-hidden="true"><span>AP</span></span>
+            <span class="brand-copy">
+              <strong>عرب بيور</strong>
+              <span>الإدارة</span>
+            </span>
+          </a>
+          <span class="login-divider" aria-hidden="true"></span>
+          <p class="eyebrow login-eyebrow">بوابة الإدارة</p>
+          <h2 data-i18n="loginTitle">ادخل الرمز</h2>
+          <p class="login-description">أدخل رمز الدخول للمتابعة إلى موقع عرب بيور.</p>
 
           <form id="login-form" novalidate>
-            <label for="access-code" data-i18n="accessCodeLabel">رمز الدخول</label>
+            <label for="access-code">رمز الدخول</label>
             <div class="input-wrap">
               <input
                 id="access-code"
                 name="accessCode"
                 type="password"
                 placeholder="••••••••"
+                maxlength="8"
                 autocomplete="current-password"
                 autocapitalize="off"
                 spellcheck="false"
                 required
               >
-              <button class="reveal-button" type="button" data-reveal-code aria-label="Show access code">
+              <button class="reveal-button" type="button" data-reveal-code aria-label="إظهار الرمز">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M2.8 12s3.2-5.3 9.2-5.3 9.2 5.3 9.2 5.3-3.2 5.3-9.2 5.3S2.8 12 2.8 12Z" stroke="currentColor" stroke-width="1.5"/>
                   <circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.5"/>
@@ -81,37 +50,31 @@
             </div>
             <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
             <button id="login-submit" class="primary-button login-submit" type="submit">
-              <span data-i18n="loginButton">دخول لوحة الإدارة</span>
+              <span data-i18n="loginButton">دخول</span>
               <span class="button-arrow" aria-hidden="true">←</span>
             </button>
           </form>
 
           <div class="login-note">
             <span class="note-dot" aria-hidden="true"></span>
-            <span data-i18n="authorizedOnly">الدخول مخصص للمصرح لهم فقط</span>
+            <span>الدخول مخصص للمصرح لهم فقط</span>
           </div>
         </div>
-
-        <footer class="login-footer">
-          <span>© <span data-current-year></span> ArabPure Management</span>
-          <span class="footer-divider" aria-hidden="true"></span>
-          <span data-i18n="allRightsReserved">جميع الحقوق محفوظة</span>
-        </footer>
       </section>
     </main>
 
     <main id="dashboard-view" class="dashboard-layout" hidden>
       <aside class="sidebar">
-        <a class="brand sidebar-brand" href="#" aria-label="ArabPure Management">
+        <a class="brand sidebar-brand" href="#" aria-label="عرب بيور">
           <span class="brand-mark" aria-hidden="true"><span>AP</span></span>
           <span class="brand-copy">
-            <strong>ArabPure</strong>
-            <span>Management</span>
+            <strong>عرب بيور</strong>
+            <span>الإدارة</span>
           </span>
         </a>
 
         <div class="sidebar-caption" data-i18n="workspace">مساحة العمل</div>
-        <nav class="sidebar-nav" aria-label="Main navigation">
+        <nav class="sidebar-nav" aria-label="التنقل الرئيسي">
           <a class="nav-item is-active" href="#home" aria-current="page">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="m3.8 10.2 8.2-6.7 8.2 6.7v9.2a.8.8 0 0 1-.8.8h-5.1v-6.1H9.7v6.1H4.6a.8.8 0 0 1-.8-.8v-9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -142,13 +105,9 @@
           </div>
           <div class="topbar-actions">
             <span class="date-label" data-current-date></span>
-            <button class="language-switch dashboard-language-switch" type="button" data-language-switch aria-label="Switch language">
-              <span class="language-globe" aria-hidden="true">◎</span>
-              <span data-i18n="languageSwitch">English</span>
-            </button>
-            <div class="user-badge" aria-label="ArabPure admin">
-              <span class="user-avatar">A</span>
-              <span class="user-name" data-user-name>ArabPure</span>
+            <div class="user-badge" aria-label="مدير عرب بيور">
+              <span class="user-avatar">ع</span>
+              <span class="user-name" data-user-name>مدير عرب بيور</span>
             </div>
           </div>
         </header>
@@ -157,7 +116,7 @@
           <section class="welcome-banner">
             <div class="welcome-banner-copy">
               <span class="eyebrow" data-i18n="foundationStage">المرحلة التأسيسية</span>
-              <h2><span data-i18n="hello">مرحبًا بك في</span> <span class="gold-text">ArabPure</span></h2>
+              <h2><span data-i18n="hello">مرحبًا بك في</span> <span class="gold-text">عرب بيور</span></h2>
               <p data-i18n="dashboardIntro">هذه مساحة الإدارة الخاصة بك. سنضيف الأقسام والوظائف حسب متطلباتك عندما تكون جاهزًا.</p>
             </div>
             <div class="welcome-seal" aria-hidden="true">
@@ -200,7 +159,7 @@
 
           <footer class="dashboard-footer">
             <span data-i18n="builtFor">صُممت لتكون بسيطة وواضحة</span>
-            <span class="footer-brand">ArabPure <span>Management</span></span>
+            <span class="footer-brand">عرب بيور <span>الإدارة</span></span>
           </footer>
         </div>
       </section>
