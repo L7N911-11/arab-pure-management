@@ -7,7 +7,7 @@
 - المشروع المجاني: [ArabPure Management على Supabase](https://supabase.com/dashboard/project/txfmwxozrhbnktbecdat).
 - تم تطبيق `supabase/schema.sql`؛ ينشئ جدول الملف الشخصي وسياسات RLS ومشغل إنشاء الملف عند إنشاء مستخدم.
 - تم إعداد `supabase-config.js` بعنوان المشروع ومفتاحه العام القابل للنشر.
-- تم إنشاء مستخدم الإدارة المؤكد في Supabase Auth بالبريد `admin@arabpure.invalid`. يجب أن تطابق كلمة مروره رمز الدخول الذي تريد استخدامه في الواجهة؛ إن لم تتطابق، أعد تعيينها من **Authentication → Users**.
+- حساب الإدارة المستخدم لتسجيل الدخول في Supabase Auth هو `arabpure-admin@arabpure.invalid`. يجب أن تطابق كلمة مروره رمز الدخول الذي تريد استخدامه في الواجهة.
 
 لا يحتوي المشروع على رمز الدخول أو مفتاح `service_role`. مفتاح `sb_publishable` في `supabase-config.js` مخصص للواجهة، وتقيّد سياسات RLS الوصول إلى سجل المستخدم نفسه. تُرسل الواجهة رمز الدخول إلى Supabase Auth بعد إدخاله؛ لا تضع الرمز أو مفتاحًا سريًا أو كلمة مرور قاعدة البيانات في ملفات الموقع أو GitHub.
 

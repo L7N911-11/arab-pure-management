@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const ADMIN_EMAIL = "admin@arabpure.invalid";
+  const ADMIN_EMAIL = "arabpure-admin@arabpure.invalid";
   const ACCESS_CODE_LENGTH = 8;
   const DEFAULT_DISPLAY_NAME = "مدير عرب بيور";
   const config = window.ARABPURE_CONFIG || {};
